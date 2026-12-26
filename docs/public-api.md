@@ -30,7 +30,7 @@ public function __construct(Kumwe\Context\Value\ExecutionContext $context, strin
 
 ### Public properties
 
-- `readonly Kumwe\Context\Value\ExecutionContext $context`
+- `readonly Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessContext $context`
 - `readonly string $definitionIdentifier`
 - `readonly string $recordId`
 - `readonly int $expectedVersion`
@@ -112,6 +112,81 @@ public function __construct(array $data, int $recordVersion, Kumwe\Idempotency\I
 - `readonly bool $replayed`
 - `readonly ?string $workflowState`
 - `readonly bool $deleted`
+
+## Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessContext
+
+/**
+ * Identity and tracing coordinates for one custom business invocation.
+ *
+ * The host retains authority. Copy only scalar coordinates so neither a handler nor
+ * a retained command can recover a principal, session, proof or host context.
+ *
+ * @since  0.2.0
+ */
+
+### __construct
+
+/** @param ExecutionContext $context Host-authorized invocation to project. @since 0.2.0 */
+
+```php
+public function __construct(Kumwe\Context\Value\ExecutionContext $context);
+```
+
+### siteIdentifier
+
+/** @return string Site of this invocation. @since 0.2.0 */
+
+```php
+public function siteIdentifier(): string;
+```
+
+### actorId
+
+/** @return string Human or system actor identifier. @since 0.2.0 */
+
+```php
+public function actorId(): string;
+```
+
+### organizationIdentifier
+
+/** @return ?string Selected organization, when present. @since 0.2.0 */
+
+```php
+public function organizationIdentifier(): ?string;
+```
+
+### workspaceIdentifier
+
+/** @return ?string Selected workspace, when present. @since 0.2.0 */
+
+```php
+public function workspaceIdentifier(): ?string;
+```
+
+### requestId
+
+/** @return string Request identifier. @since 0.2.0 */
+
+```php
+public function requestId(): string;
+```
+
+### correlationId
+
+/** @return string Trace correlation identifier. @since 0.2.0 */
+
+```php
+public function correlationId(): string;
+```
+
+### deliverySurface
+
+/** @return string Originating delivery surface. @since 0.2.0 */
+
+```php
+public function deliverySurface(): string;
+```
 
 ## Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessPayload
 
@@ -311,7 +386,7 @@ public function __construct(Kumwe\Context\Value\ExecutionContext $context, strin
 
 ### Public properties
 
-- `readonly Kumwe\Context\Value\ExecutionContext $context`
+- `readonly Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessContext $context`
 - `readonly string $definitionIdentifier`
 - `readonly string $view`
 - `readonly Kumwe\Record\Query\RecordQuerySpecification $records`

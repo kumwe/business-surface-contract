@@ -61,7 +61,15 @@ final class SurfaceContractConformanceTest extends TestCase
         $result = $invoke($handler);
 
         self::assertSame($command, $handler->received);
-        self::assertSame($context, $handler->received->context);
+        self::assertSame($context->actorId(), $handler->received->context->actorId());
+        self::assertSame($context->requestId(), $handler->received->context->requestId());
+        self::assertSame($context->deliverySurface(), $handler->received->context->deliverySurface());
+        self::assertSame($context->siteIdentifier(), $handler->received->context->siteIdentifier());
+        self::assertSame($context->correlationId(), $handler->received->context->correlationId());
+        self::assertNull($handler->received->context->organizationIdentifier());
+        self::assertNull($handler->received->context->workspaceIdentifier());
+        self::assertCount(7, (array) $handler->received->context);
+        self::assertSame([], array_filter((array) $handler->received->context, is_object(...)));
         self::assertSame('org:north', $handler->received->organizationIdentifier);
         self::assertSame($key, $result->operationId);
         self::assertSame(8, $result->recordVersion);
@@ -95,6 +103,8 @@ final class SurfaceContractConformanceTest extends TestCase
         $result = $invoke($handler);
 
         self::assertSame($query, $handler->received);
+        self::assertSame([], array_filter((array) $handler->received->context, is_object(...)));
+        self::assertSame("system:conformance", $handler->received->context->actorId());
         self::assertSame($records, $handler->received->records);
         self::assertSame('org:north', $handler->received->organizationIdentifier);
         self::assertSame(['record' => 'record-1', 'mode' => 'summary'], $result->data);

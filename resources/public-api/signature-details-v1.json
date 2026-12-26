@@ -1,7 +1,7 @@
 {
     "schema": "kumwe-public-api-details/v1",
     "package": "kumwe/business-surface-contract",
-    "release": "0.1.4",
+    "release": "0.2.0",
     "namespace": "Kumwe\\BusinessSurface\\Contract\\",
     "symbols": [
         {
@@ -91,7 +91,7 @@
             "properties": [
                 {
                     "name": "context",
-                    "type": "Kumwe\\Context\\Value\\ExecutionContext",
+                    "type": "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessContext",
                     "readonly": true
                 },
                 {
@@ -305,6 +305,72 @@
                     "readonly": true
                 }
             ],
+            "constants": [],
+            "constant_values": []
+        },
+        {
+            "name": "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessContext",
+            "kind": "class",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "static": false,
+                    "parameters": [
+                        {
+                            "name": "context",
+                            "type": "Kumwe\\Context\\Value\\ExecutionContext",
+                            "optional": false,
+                            "default": null,
+                            "variadic": false,
+                            "reference": false
+                        }
+                    ],
+                    "return": ""
+                },
+                {
+                    "name": "siteIdentifier",
+                    "static": false,
+                    "parameters": [],
+                    "return": "string"
+                },
+                {
+                    "name": "actorId",
+                    "static": false,
+                    "parameters": [],
+                    "return": "string"
+                },
+                {
+                    "name": "organizationIdentifier",
+                    "static": false,
+                    "parameters": [],
+                    "return": "?string"
+                },
+                {
+                    "name": "workspaceIdentifier",
+                    "static": false,
+                    "parameters": [],
+                    "return": "?string"
+                },
+                {
+                    "name": "requestId",
+                    "static": false,
+                    "parameters": [],
+                    "return": "string"
+                },
+                {
+                    "name": "correlationId",
+                    "static": false,
+                    "parameters": [],
+                    "return": "string"
+                },
+                {
+                    "name": "deliverySurface",
+                    "static": false,
+                    "parameters": [],
+                    "return": "string"
+                }
+            ],
+            "properties": [],
             "constants": [],
             "constant_values": []
         },
@@ -586,7 +652,7 @@
             "properties": [
                 {
                     "name": "context",
-                    "type": "Kumwe\\Context\\Value\\ExecutionContext",
+                    "type": "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessContext",
                     "readonly": true
                 },
                 {

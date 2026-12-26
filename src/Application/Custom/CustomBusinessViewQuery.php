@@ -11,6 +11,9 @@ use Kumwe\Record\Query\RecordQuerySpecification;
 /** Validated, delivery-neutral query for one signed custom business view. @since 0.2.0 */
 final readonly class CustomBusinessViewQuery
 {
+    /** @var CustomBusinessContext Neutral coordinates for the handler. @since 0.2.0 */
+    public CustomBusinessContext $context;
+
     /**
      * @param  ExecutionContext          $context                 Authenticated host-issued context for the active
      *     invocation.
@@ -29,7 +32,7 @@ final readonly class CustomBusinessViewQuery
      * @since  0.2.0
      */
     public function __construct(
-        public ExecutionContext $context,
+        ExecutionContext $context,
         public string $definitionIdentifier,
         public string $view,
         public RecordQuerySpecification $records,
@@ -37,6 +40,7 @@ final readonly class CustomBusinessViewQuery
         public ?string $organizationIdentifier = null,
         public ?string $recordId = null,
     ) {
+        $this->context = new CustomBusinessContext($context);
         BusinessRecordRequestGuard::definition($definitionIdentifier);
         BusinessRecordRequestGuard::handle($view, 'view');
         BusinessRecordRequestGuard::organization($organizationIdentifier);

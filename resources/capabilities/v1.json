@@ -21,6 +21,7 @@
                 "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessActionDeclaration",
                 "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessActionHandler",
                 "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessActionResult",
+                "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessContext",
                 "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessPayload",
                 "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessReference",
                 "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessSchema",
@@ -43,7 +44,7 @@
             ]
         }
     ],
-    "release": "0.1.4",
+    "release": "0.2.0",
     "native_requirements": null,
     "deprecations": []
 }

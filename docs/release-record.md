@@ -119,13 +119,13 @@ ownership:
   next_consumer: kumwe/app
   public_manifests:
     - path: resources/public-api/v1.json
-      sha256: 5b8f77f5098c012e79cc57d508f890616b40cc14f1d631d7f684fc067f353f94
+      sha256: ad4586a081122b83a6b360794e4cb4533f8bdb7e3591c44d53de9e22e8c1ce55
     - path: resources/capabilities/v1.json
-      sha256: e3eb1bfe192d537c2885fe677ead17643d657096358948d7780e80bab50223f8
+      sha256: 00edbeb72896ae7e55e7e79a223b3e6ab754246d8273f19cc118932095ec33ee
     - path: resources/service-map/v1.json
-      sha256: 95fbb8892ab06bf4100a1812a43009fe2d5ebb21e01a2deb1409f196df77a265
+      sha256: 07ef4eab110516341480dc7940cc9995a6d16acd07bca87f0ae9559bf928a2b7
     - path: resources/public-api/signature-details-v1.json
-      sha256: ecab1d508219b491582e4caec0417400306099b8552fa1b56b94da1cedbded6f
+      sha256: 479dda03f6b06aed9a36bd2a41ff92cf735e3598043188ba12391c7716694873
   intentionally_excluded:
     - SDK HTTP bindings and renderers remain host-owned
 framework_php:
@@ -559,9 +559,9 @@ documentation:
   integration_or_consumer: docs/integration.md
   examples:
     - examples/standalone.php
-  changelog_record: CHANGELOG.md#0.1.4
+  changelog_record: CHANGELOG.md#0.2.0
 release_expectations:
-  version_policy: SemVer; 0.1.4 candidate source release record, published baseline 0.1.3. Exact consumer pins follow independent artifact verification.
+  version_policy: SemVer; 0.2.0 candidate source release record, published baseline 0.1.4. Exact consumer pins follow independent artifact verification.
   expected_artifact_types:
     - Composer ZIP
   required_checks:

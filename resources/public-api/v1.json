@@ -1,7 +1,7 @@
 {
     "schema": "kumwe-package-public-api/v1",
     "package": "kumwe/business-surface-contract",
-    "release": "0.1.4",
+    "release": "0.2.0",
     "namespace": "Kumwe\\BusinessSurface\\Contract\\",
     "symbols": {
         "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessActionCommand": {
@@ -16,7 +16,7 @@
             "constants": {},
             "properties": {
                 "context": {
-                    "type": "Kumwe\\Context\\Value\\ExecutionContext",
+                    "type": "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessContext",
                     "static": false,
                     "readonly": true
                 },
@@ -315,6 +315,77 @@
             },
             "deprecated": null
         },
+        "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessContext": {
+            "kind": "class",
+            "stability": "stable",
+            "file": "src/Application/Custom/CustomBusinessContext.php",
+            "abstract": false,
+            "final": true,
+            "readonly": true,
+            "parent": null,
+            "interfaces": [],
+            "constants": {},
+            "properties": {},
+            "methods": {
+                "__construct": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [
+                        {
+                            "name": "context",
+                            "type": "Kumwe\\Context\\Value\\ExecutionContext",
+                            "optional": false,
+                            "variadic": false,
+                            "by_reference": false
+                        }
+                    ],
+                    "return": null
+                },
+                "siteIdentifier": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [],
+                    "return": "string"
+                },
+                "actorId": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [],
+                    "return": "string"
+                },
+                "organizationIdentifier": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [],
+                    "return": "?string"
+                },
+                "workspaceIdentifier": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [],
+                    "return": "?string"
+                },
+                "requestId": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [],
+                    "return": "string"
+                },
+                "correlationId": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [],
+                    "return": "string"
+                },
+                "deliverySurface": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [],
+                    "return": "string"
+                }
+            },
+            "deprecated": null
+        },
         "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessPayload": {
             "kind": "class",
             "stability": "stable",
@@ -554,7 +625,7 @@
             "constants": {},
             "properties": {
                 "context": {
-                    "type": "Kumwe\\Context\\Value\\ExecutionContext",
+                    "type": "Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessContext",
                     "static": false,
                     "readonly": true
                 },
