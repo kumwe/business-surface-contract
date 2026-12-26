@@ -11,6 +11,9 @@ use Kumwe\Record\Model\BusinessRecordRequestGuard;
 /** Concurrency- and replay-aware command for one signed custom business action. @since 0.2.0 */
 final readonly class CustomBusinessActionCommand
 {
+    /** @var CustomBusinessContext Neutral coordinates for the handler. @since 0.2.0 */
+    public CustomBusinessContext $context;
+
     /**
      * @param  ExecutionContext      $context                 Authenticated site context supplied by the host.
      * @param  string                $definitionIdentifier    Published definition UUID or multi-segment handle.
@@ -26,7 +29,7 @@ final readonly class CustomBusinessActionCommand
      * @since  0.2.0
      */
     public function __construct(
-        public ExecutionContext $context,
+        ExecutionContext $context,
         public string $definitionIdentifier,
         public string $recordId,
         public int $expectedVersion,
@@ -36,6 +39,7 @@ final readonly class CustomBusinessActionCommand
         public ?string $organizationIdentifier = null,
         public ?string $approvalRequestId = null,
     ) {
+        $this->context = new CustomBusinessContext($context);
         BusinessRecordRequestGuard::definition($definitionIdentifier);
         BusinessRecordRequestGuard::record($recordId);
         BusinessRecordRequestGuard::version($expectedVersion);

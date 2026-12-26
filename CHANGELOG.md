@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## [0.2.0]
+
+- Deliver only seven identity and trace coordinates to custom actions and views. Handlers receive a detached CustomBusinessContext. Hosts keep the original execution context for policy decisions.
+
 - Standardize linked package/CI/runtime badges and current Core contract documentation.
 - Replace the obsolete handoff schema with the strict release record and preserve refusal regressions.
 - Remove obsolete VCS overrides; retain exact dependency versions and validate ordinary Packagist resolution.
